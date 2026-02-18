@@ -1,26 +1,171 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-paper: #f5f0e8;
+  --bg-ink: #1f1c17;
+  --bg-moss: #1f5134;
+  --bg-sand: #e3c38d;
+  --bg-panel: #fff8ec;
+  --line: #d9c8ab;
+  --text-muted: #645946;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  color: var(--bg-ink);
+  font-family: var(--font-sans), sans-serif;
+  background: var(--bg-paper);
+  min-height: 100vh;
+}
+
+.mm-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(227, 195, 141, 0.45), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(31, 81, 52, 0.2), transparent 45%),
+    radial-gradient(circle at 60% 90%, rgba(31, 81, 52, 0.1), transparent 35%);
+  z-index: -1;
+}
+
+.mm-header {
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  background: linear-gradient(130deg, rgba(255, 248, 236, 0.96), rgba(245, 240, 232, 0.92));
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mm-title {
+  margin: 0;
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.4rem, 2vw, 2rem);
+  letter-spacing: 0.03em;
+}
+
+.mm-subtitle {
+  margin: 0.25rem 0 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.mm-nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mm-nav-link {
+  text-decoration: none;
+  color: var(--bg-ink);
+  border: 1px solid var(--line);
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.mm-nav-link.is-active {
+  background: var(--bg-moss);
+  color: #fff;
+  border-color: var(--bg-moss);
+}
+
+.mm-main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+.mm-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .mm-grid.cols-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.mm-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 10px 22px rgba(40, 31, 13, 0.08);
+}
+
+.mm-card h2,
+.mm-card h3 {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-serif), serif;
+}
+
+.mm-muted {
+  color: var(--text-muted);
+}
+
+.mm-button {
+  border: 0;
+  background: var(--bg-moss);
+  color: #fff;
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.mm-button.secondary {
+  background: #8e6b3a;
+}
+
+.mm-button.ghost {
+  background: transparent;
+  color: var(--bg-ink);
+  border: 1px solid var(--line);
+}
+
+.mm-form {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.mm-form input,
+.mm-form select,
+.mm-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
+  background: #fffcf5;
+}
+
+.mm-inline {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.mm-chip {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #efe0c7;
+  border: 1px solid #dcc39a;
+  font-size: 0.8rem;
+  margin-right: 0.35rem;
+}
+
+.mm-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 0.9rem 0;
 }
